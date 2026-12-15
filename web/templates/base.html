@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3faf5">
+  <title>{% block title %}AgriCure{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="{{ url_for('dashboard') }}" aria-label="AgriCure home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M19.5 4.5C12 4.5 6 6.7 6 13.2c0 3 2 5.3 5 5.3 6.5 0 8.5-7 8.5-14Z"/><path d="M4.5 20c2.6-4 5.7-6.8 10-9"/></svg>
+      </span>
+      <span class="brand-copy"><strong>AgriCure</strong><small>DETECT • DIAGNOSE • HEAL</small></span>
+    </a>
+    <nav class="primary-nav">
+      <a class="nav-link{% if request.endpoint == 'dashboard' %} is-active{% endif %}" href="{{ url_for('dashboard') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span>Dashboard</span>
+      </a>
+      <a class="nav-link{% if request.endpoint == 'scan' %} is-active{% endif %}" href="{{ url_for('scan') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3.5"/><path d="m8.8 15.2 6.4-6.4"/></svg><span>Scan Leaf</span>
+      </a>
+      <a class="nav-link{% if request.endpoint == 'history' %} is-active{% endif %}" href="{{ url_for('history') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M6.5 4.5h11A1.5 1.5 0 0 1 19 6v14H5V6a1.5 1.5 0 0 1 1.5-1.5Z"/><path d="M8 11h8M8 14.5h8M8 18h5"/></svg><span>History</span>
+      </a>
+      <a class="nav-link{% if request.endpoint == 'guide' %} is-active{% endif %}" href="{{ url_for('guide') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/></svg><span>Crop Guide</span>
+      </a>
+      <a class="nav-link{% if request.endpoint == 'about' %} is-active{% endif %}" href="{{ url_for('about') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>About</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="app-main">
+    <header class="topbar">
+      <div class="status-pills">
+        <span class="status-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v3M4.8 6.5l2.1 2.1M3.5 13h3M17.1 8.6l2.1-2.1M17.5 13h3M7 17.5h10M9 20.5h6"/><path d="M7.5 13a4.5 4.5 0 1 1 9 0c0 1.4-.7 2.2-1.5 3H9c-.8-.8-1.5-1.6-1.5-3Z"/></svg>Mode: Local Server</span>
+        <span class="status-pill" id="model-status" role="status" aria-live="polite"><span class="status-dot"></span><span id="model-status-text">Checking model…</span></span>
+      </div>
+      <div class="profile-chip" aria-label="AgriCure User, Guest">
+        <span class="profile-avatar" aria-hidden="true">A</span>
+        <span><strong>AgriCure User</strong><small>Guest</small></span>
+      </div>
+    </header>
+    <main class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var status = document.getElementById("model-status");
+      var label = document.getElementById("model-status-text");
+      fetch("/health")
+        .then(function (response) {
+          if (!response.ok) throw new Error("Health check failed");
+          return response.json();
+        })
+        .then(function (health) {
+          var loaded = health.status === "ok";
+          label.textContent = loaded ? "Model: Loaded" : "Model: Offline";
+          status.classList.toggle("is-offline", !loaded);
+        })
+        .catch(function () {
+          label.textContent = "Model: Offline";
+          status.classList.add("is-offline");
+        });
+    }());
+  </script>
+  <script src="{{ url_for('static', filename='js/store.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

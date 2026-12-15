@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Scan Leaf · AgriCure{% endblock %}
+
+{% block content %}
+<header class="page-heading scan-heading">
+  <div class="page-heading-copy">
+    <p class="eyebrow">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3.5"/></svg>
+      Precision Vision Node
+    </p>
+    <h1 class="page-title">Optical Diagnostic Scanner</h1>
+    <p class="page-subtitle">Upload a clear leaf photo or use your camera to detect tomato leaf diseases.</p>
+  </div>
+  <span class="pill scanner-engine"><span class="status-dot"></span>Neural Engine: Calibrated</span>
+</header>
+
+<section class="crop-selector card" aria-labelledby="crop-selector-title">
+  <h2 class="crop-label" id="crop-selector-title">Target crop</h2>
+  <div class="crop-chips" role="group" aria-label="Select crop">
+    <span class="crop-chip is-selected" aria-current="true">Tomato (Solanum)</span>
+    <button class="crop-chip" type="button" disabled title="Coming soon">Potato <span>Coming soon</span></button>
+    <button class="crop-chip" type="button" disabled title="Coming soon">Bell Pepper <span>Coming soon</span></button>
+    <button class="crop-chip" type="button" disabled title="Coming soon">Corn / Maize <span>Coming soon</span></button>
+    <button class="crop-chip" type="button" disabled title="Coming soon">Grapevine <span>Coming soon</span></button>
+  </div>
+</section>
+
+<div class="scanner-layout">
+  <section class="card scanner-upload-card" aria-label="Leaf specimen upload">
+    <div class="specimen-preview" id="specimen-preview">
+      <img class="preview-image" id="preview-image" alt="Selected leaf specimen preview" hidden>
+      <video class="preview-video" id="camera-video" autoplay playsinline muted hidden aria-label="Live camera preview"></video>
+      <div class="preview-placeholder" id="preview-placeholder">
+        <span class="placeholder-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M19.5 4.5C12 4.5 6 6.7 6 13.2c0 3 2 5.3 5 5.3 6.5 0 8.5-7 8.5-14Z"/><path d="M4.5 20c2.6-4 5.7-6.8 10-9"/></svg>
+        </span>
+        <strong>Your specimen preview</strong>
+        <span>Choose a clear tomato leaf photo to begin.</span>
+      </div>
+      <div class="reticle" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <span class="reticle-status"><span class="status-dot"></span>AI Reticle Active</span>
+      <span class="preview-note" id="preview-note" hidden></span>
+    </div>
+
+    <input class="visually-hidden" id="leaf-file" type="file" accept="image/*" aria-label="Choose a leaf image">
+    <input class="visually-hidden" id="camera-file" type="file" accept="image/*" capture="environment" aria-label="Take a leaf photo">
+    <div class="drop-zone" id="drop-zone" role="group" aria-label="Choose or drop a leaf image">
+      <span class="upload-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>
+      </span>
+      <div class="drop-copy">
+        <strong>Drop foliage photo here or browse disk</strong>
+        <span>Accepts JPG, PNG and other image formats (up to 10 MB)</span>
+      </div>
+      <div class="upload-actions">
+        <button class="button button-secondary" id="use-camera" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          Use Camera
+        </button>
+        <button class="button" id="select-file" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>
+          Select File
+        </button>
+      </div>
+      <button class="button capture-button" id="capture-photo" type="button" hidden>Capture Photo</button>
+    </div>
+
+    <div class="field-label-wrap">
+      <label class="field-label" for="plot-label">Field / plot label <span class="muted">(optional)</span></label>
+      <input class="text-input" id="plot-label" type="text" maxlength="80" placeholder="e.g. North greenhouse">
+    </div>
+  </section>
+
+  <aside class="scanner-aside">
+    <section class="card settings-card" aria-labelledby="settings-title">
+      <div class="card-heading">
+        <div class="heading-with-icon">
+          <span class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+          </span>
+          <h2 class="section-title" id="settings-title">Diagnostic Settings</h2>
+        </div>
+      </div>
+      <label class="field-label" for="confidence-threshold">Low-confidence warning threshold</label>
+      <div class="range-heading"><span>Warning below</span><output id="threshold-value" for="confidence-threshold">50%</output></div>
+      <input class="range-input" id="confidence-threshold" type="range" min="30" max="90" value="50">
+      <p class="setting-hint">Results below this confidence need extra review.</p>
+
+      <label class="toggle-row" for="show-cure">
+        <span><strong>Immediate Cure Formulation</strong><small>Show guidance with analysis results</small></span>
+        <input id="show-cure" type="checkbox" checked>
+        <span class="toggle-track" aria-hidden="true"></span>
+      </label>
+
+      <button class="button analyze-button" id="analyze-button" type="button" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18"/><circle cx="12" cy="12" r="4"/></svg>
+        <span id="analyze-label">Analyze Specimen</span>
+        <span class="inference-time" id="inference-time" aria-label="Inference time"></span>
+      </button>
+      <p class="form-message" id="form-message" role="alert" hidden></p>
+    </section>
+
+    <section class="card capture-tips-card" aria-labelledby="capture-tips-title">
+      <div class="card-heading">
+        <div class="heading-with-icon">
+          <span class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="5"/></svg>
+          </span>
+          <h2 class="section-title" id="capture-tips-title">Best Practice Capture</h2>
+        </div>
+      </div>
+      <ul class="capture-tips">
+        <li><span class="tip-symbol" aria-hidden="true">◎</span><span><strong>Frame Leaf Veins Centrally</strong><small>Keep the leaf flat and fully within the frame.</small></span></li>
+        <li><span class="tip-symbol" aria-hidden="true">☼</span><span><strong>Diffused Canopy Lighting</strong><small>Avoid harsh glare and deep shadows.</small></span></li>
+        <li><span class="tip-symbol" aria-hidden="true">▧</span><span><strong>Plain Background, Single Leaf</strong><small>Separate the specimen from other foliage.</small></span></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+
+<section class="card analysis-card" id="analysis-result" aria-labelledby="analysis-title" hidden>
+  <div class="card-heading">
+    <div class="heading-with-icon">
+      <span class="icon-tile" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3.5 20 7v5c0 4.5-3.1 7.2-8 9-4.9-1.8-8-4.5-8-9V7l8-3.5Z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg>
+      </span>
+      <h2 class="section-title" id="analysis-title">Leaf Analysis Result</h2>
+    </div>
+    <span class="pill">Model: MobileNetV2</span>
+  </div>
+  <p class="confidence-warning" id="confidence-warning" role="status" hidden></p>
+  <div class="result-layout">
+    <section class="prediction-list-wrap" aria-label="Top three predictions">
+      <h3 class="subsection-title">Top predictions <span class="muted">Select a result for its guidance</span></h3>
+      <div class="prediction-list" id="prediction-list"></div>
+    </section>
+    <section class="cure-panel" id="cure-panel" aria-live="polite">
+      <h3 class="subsection-title" id="cure-title">Recommended Cure &amp; Remediation</h3>
+      <div id="cure-content"></div>
+    </section>
+  </div>
+</section>
+
+<section class="card recent-scans-card" aria-labelledby="recent-scans-title">
+  <div class="card-heading">
+    <div class="heading-with-icon">
+      <span class="icon-tile" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5"/><path d="M4 4.5v4h4M12 8v4l2.5 1.5"/></svg>
+      </span>
+      <div>
+        <h2 class="section-title" id="recent-scans-title">Recent Scans in Current Session</h2>
+        <p class="section-caption">Saved locally in this browser</p>
+      </div>
+    </div>
+  </div>
+  <div class="session-scan-grid" id="session-scans"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scan-history.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scan.js') }}"></script>
+{% endblock %}

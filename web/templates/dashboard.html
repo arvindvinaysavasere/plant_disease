@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard · AgriCure{% endblock %}
+
+{% block content %}
+<section class="hero-banner" aria-labelledby="dashboard-title">
+  <div class="hero-content">
+    <p class="hero-eyebrow">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 4.5C12 4.5 6 6.7 6 13.2c0 3 2 5.3 5 5.3 6.5 0 8.5-7 8.5-14Z"/><path d="M4.5 20c2.6-4 5.7-6.8 10-9"/></svg>
+      Precision Agronomy Intelligence
+    </p>
+    <h1 id="dashboard-title">Healthy Leaves.<br>Prosperous Harvest.</h1>
+    <p>Let AgriCure take care of your crops! Fast on-device leaf diagnosis and targeted remediation.</p>
+    <a class="button hero-button" href="{{ url_for('scan') }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3.5"/></svg>
+      Scan a Leaf
+    </a>
+  </div>
+</section>
+
+<div class="dashboard-main-grid">
+  <section class="card analysis-dashboard-card" aria-labelledby="latest-analysis-title">
+    <div class="card-heading">
+      <div class="heading-with-icon">
+        <span class="icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M19.5 4.5C12 4.5 6 6.7 6 13.2c0 3 2 5.3 5 5.3 6.5 0 8.5-7 8.5-14Z"/><path d="M4.5 20c2.6-4 5.7-6.8 10-9"/></svg>
+        </span>
+        <h2 class="section-title" id="latest-analysis-title">Leaf Analysis Result</h2>
+      </div>
+      <span class="pill model-pill">Model: MobileNetV2</span>
+    </div>
+
+    <div class="empty-state dashboard-empty" id="latest-empty" hidden>
+      <strong>No scans saved yet</strong>
+      Your latest diagnosis, care guidance, and prevention tips will appear here.
+      <a class="button dashboard-empty-button" href="{{ url_for('scan') }}">Scan your first leaf</a>
+    </div>
+
+    <div class="dashboard-analysis-content" id="latest-content" hidden>
+      <div class="specimen-photo-wrap">
+        <img class="latest-specimen-photo" id="latest-thumb" alt="Most recently analyzed leaf" hidden>
+        <div class="specimen-photo-empty" id="latest-photo-empty" hidden>Specimen photo unavailable</div>
+        <span class="specimen-number" id="specimen-number"></span>
+        <span class="infection-focus" id="infection-focus" hidden>Infection Focus</span>
+      </div>
+      <div class="latest-analysis-details">
+        <div class="diagnosis-panel" id="diagnosis-panel">
+          <div class="diagnosis-heading">
+            <span class="diagnosis-icon" aria-hidden="true" id="diagnosis-icon"></span>
+            <div>
+              <span class="diagnosis-kicker" id="diagnosis-kicker"></span>
+              <strong class="diagnosis-name" id="diagnosis-name"></strong>
+            </div>
+          </div>
+          <div class="confidence-label"><span>Diagnostic Confidence</span><strong id="latest-confidence"></strong></div>
+          <div class="progress-track" role="progressbar" id="latest-progress"><span class="progress-fill" id="latest-confidence-fill"></span></div>
+        </div>
+        <div class="recommended-cure" id="recommended-cure">
+          <h3 class="cure-heading">
+            <span class="cure-check" aria-hidden="true">✓</span>
+            <span>Recommended Cure &amp; Remediation</span>
+          </h3>
+          <div id="latest-cure-list"></div>
+          <p class="cure-guidance-note">Guidance only. Confirm with a local agriculture officer before applying chemicals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="dashboard-side-stack">
+    <section class="card overview-card" aria-labelledby="overview-title">
+      <div class="card-heading">
+        <div class="heading-with-icon">
+          <span class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3.5 20 7v5c0 4.5-3.1 7.2-8 9-4.9-1.8-8-4.5-8-9V7l8-3.5Z"/><path d="M9 12h6M12 9v6"/></svg>
+          </span>
+          <h2 class="section-title" id="overview-title">Disease Overview</h2>
+        </div>
+      </div>
+      <div class="overview-empty muted" id="overview-empty">Your latest scan's overview will appear here.</div>
+      <div class="overview-content" id="overview-content" hidden>
+        <img class="overview-thumb" id="overview-thumb" alt="">
+        <div class="overview-copy">
+          <strong id="overview-disease"></strong>
+          <p id="overview-text"></p>
+          <em id="overview-scientific"></em>
+        </div>
+      </div>
+    </section>
+
+    <section class="card prevention-card" aria-labelledby="prevention-title">
+      <div class="card-heading">
+        <div class="heading-with-icon">
+          <span class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3.5 20 7v5c0 4.5-3.1 7.2-8 9-4.9-1.8-8-4.5-8-9V7l8-3.5Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>
+          </span>
+          <h2 class="section-title" id="prevention-title">Prevention Tips</h2>
+        </div>
+      </div>
+      <p class="overview-empty muted" id="prevention-empty">Tips will appear after your first leaf scan.</p>
+      <ul class="prevention-list" id="prevention-list" hidden></ul>
+    </section>
+  </aside>
+</div>
+
+<div class="dashboard-bottom-grid">
+  <section class="card plant-health-card" aria-labelledby="plant-health-title">
+    <div class="card-heading">
+      <div class="heading-with-icon">
+        <span class="icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20 5c-7.5 0-13 2.2-13 8.2 0 3 2 5.3 5 5.3C18 18.5 20 11.5 20 5Z"/><path d="M4 20c2.6-4 5.7-6.8 10-9"/></svg>
+        </span>
+        <h2 class="section-title" id="plant-health-title">Plant Health Status</h2>
+      </div>
+    </div>
+    <div class="dashboard-health-empty muted" id="health-empty">Health metrics will appear after scans are saved.</div>
+    <div class="health-visuals" id="health-visuals" hidden>
+      <div class="health-donut-wrap">
+        <svg class="health-donut" id="health-donut" viewBox="0 0 120 120" role="img" aria-label="Healthy scan percentage">
+          <circle class="donut-track" cx="60" cy="60" r="43"></circle>
+          <circle class="donut-fill" id="healthy-ring" cx="60" cy="60" r="43" transform="rotate(-90 60 60)"></circle>
+          <text class="donut-percent" id="health-percent" x="60" y="58" text-anchor="middle">0%</text>
+          <text class="donut-label" x="60" y="75" text-anchor="middle">HEALTHY</text>
+        </svg>
+        <strong class="health-caption" id="healthy-count"></strong>
+      </div>
+      <div class="health-trend-wrap">
+        <div class="trend-heading"><strong>Daily health trend</strong><span>Last 5 scan days</span></div>
+        <svg class="health-trend" id="health-trend" viewBox="0 0 240 96" role="img" aria-label="Daily healthy scan percentage for recent scan days"></svg>
+        <div class="trend-labels" id="trend-labels"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card recent-dashboard-card" aria-labelledby="recent-dashboard-title">
+    <div class="card-heading">
+      <div class="heading-with-icon">
+        <span class="icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5"/><path d="M4 4.5v4h4M12 8v4l2.5 1.5"/></svg>
+        </span>
+        <h2 class="section-title" id="recent-dashboard-title">Recent Scans</h2>
+      </div>
+      <a class="text-link" href="{{ url_for('history') }}">View All
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="recent-dashboard-list" id="recent-dashboard-list"></div>
+  </section>
+
+  <aside class="dashboard-promo-card">
+    <div class="promo-leaf" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M20 4C12 4 5 7 5 14c0 3 2 5 5 5 7 0 10-7 10-15Z"/><path d="M3 21c3-5 7-8 12-11"/></svg>
+    </div>
+    <p class="promo-brand">AgriCure</p>
+    <p class="promo-copy">Smart Care for Healthy Crops</p>
+    <a class="promo-button" href="{{ url_for('guide') }}">Grow Better Together
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

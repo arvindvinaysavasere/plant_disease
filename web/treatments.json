@@ -1,0 +1,122 @@
+{
+  "Tomato_Bacterial_spot": {
+    "name": "Bacterial Spot",
+    "symptoms": ["Small dark spots with yellow halos", "Spots merge and produce irregular lesions", "Leaves may yellow and drop"],
+    "organic": ["Remove and destroy infected leaves", "Use clean seed and disease-free transplants", "Avoid overhead watering"],
+    "chemical": ["Apply a copper-based bactericide where locally registered"],
+    "preharvest_interval": "Follow the product label and local registration",
+    "scientific_name": "Xanthomonas spp.",
+    "severity": "moderate",
+    "overview": "Bacterial spot is caused by Xanthomonas bacteria and favours warm, wet conditions. It can reduce leaf area and fruit quality through repeated lesions.",
+    "prevention": ["Use clean or certified seed", "Avoid overhead irrigation", "Sanitize tools and hands", "Rotate crops when practical"],
+    "short_cure": "Remove infected tissue and apply an approved copper product"
+  },
+  "Tomato_Early_blight": {
+    "name": "Early Blight",
+    "symptoms": ["Dark concentric lesions on older leaves", "Yellowing around expanding spots", "Lesions may spread to stems and fruit"],
+    "organic": ["Prune lower infected leaves", "Improve airflow and avoid overhead watering", "Remove crop debris after harvest"],
+    "chemical": ["Apply a locally registered fungicide when early symptoms appear"],
+    "preharvest_interval": "Follow the product label and local registration",
+    "scientific_name": "Alternaria solani",
+    "severity": "high",
+    "overview": "Early blight is a destructive fungal disease that commonly starts on older lower leaves. Warm, humid conditions and wet foliage encourage lesion development.",
+    "prevention": ["Rotate crops annually", "Remove infected lower leaves", "Water at soil level", "Keep plant spacing adequate"],
+    "short_cure": "Prune affected foliage and begin an approved fungicide spray"
+  },
+  "Tomato_Late_blight": {
+    "name": "Late Blight",
+    "symptoms": ["Large water-soaked lesions", "White growth may appear below leaves", "Rapid browning and collapse of foliage"],
+    "organic": ["Remove and destroy severely affected plants", "Improve airflow and keep foliage dry", "Clean tools and avoid carrying infected debris"],
+    "chemical": ["Use a locally registered protective fungicide promptly"],
+    "preharvest_interval": "Follow the product label and local registration",
+    "scientific_name": "Phytophthora infestans",
+    "severity": "critical",
+    "overview": "Late blight can spread rapidly in cool, moist weather and damage leaves, stems, and fruit. Immediate removal and management help limit further spread.",
+    "prevention": ["Inspect plants frequently", "Remove infected plants quickly", "Avoid leaf wetness", "Use resistant varieties when available"],
+    "short_cure": "Remove infected tissue and apply an approved protective fungicide"
+  },
+  "Tomato_Leaf_Mold": {
+    "name": "Leaf Mold",
+    "symptoms": ["Yellow patches on upper leaf surfaces", "Olive-green or gray mold underneath", "Leaves curl and eventually dry"],
+    "organic": ["Increase ventilation", "Remove severely affected leaves", "Avoid prolonged leaf wetness"],
+    "chemical": ["Apply a locally registered fungicide if disease pressure is high"],
+    "preharvest_interval": "Follow the product label and local registration",
+    "scientific_name": "Passalora fulva",
+    "severity": "moderate",
+    "overview": "Leaf mold thrives in humid protected environments and appears as yellow leaf patches with moldy undersides. It can reduce plant vigour and yield.",
+    "prevention": ["Improve ventilation", "Avoid overhead irrigation", "Reduce humidity", "Remove old infected leaves"],
+    "short_cure": "Improve airflow and remove affected leaves"
+  },
+  "Tomato_Septoria_leaf_spot": {
+    "name": "Septoria Leaf Spot",
+    "symptoms": ["Many small circular spots", "Dark borders with pale centres", "Lower leaves yellow and fall"],
+    "organic": ["Remove infected lower leaves", "Clean crop debris", "Avoid overhead watering"],
+    "chemical": ["Apply a locally registered fungicide during active spread"],
+    "preharvest_interval": "Follow the product label and local registration",
+    "scientific_name": "Septoria lycopersici",
+    "severity": "moderate",
+    "overview": "Septoria leaf spot produces numerous small circular lesions, usually beginning on lower leaves. Wet weather and splashing water support spread.",
+    "prevention": ["Rotate crops", "Mulch exposed soil", "Space plants adequately", "Do not splash leaves"],
+    "short_cure": "Remove lower infected leaves and use an approved fungicide"
+  },
+  "Tomato_Spider_mites_Two_spotted_spider_mite": {
+    "name": "Spider Mites",
+    "symptoms": ["Fine stippling and yellow speckling", "Fine webbing on leaves", "Leaves may bronze and drop"],
+    "organic": ["Wash mites from leaf undersides", "Use insecticidal soap if locally approved", "Remove heavily infested leaves"],
+    "chemical": ["Apply a locally registered miticide only when monitoring confirms high pressure"],
+    "preharvest_interval": "Follow the product label and local registration",
+    "scientific_name": "Tetranychus urticae",
+    "severity": "moderate",
+    "overview": "Spider mites feed on leaf tissue and can cause stippling, webbing, and severe leaf loss. Hot dry conditions often increase populations.",
+    "prevention": ["Inspect leaf undersides", "Avoid excessive nitrogen", "Maintain even irrigation", "Remove severe infestations"],
+    "short_cure": "Wash mites from foliage and apply an approved miticide if needed"
+  },
+  "Tomato__Target_Spot": {
+    "name": "Target Spot",
+    "symptoms": ["Brown lesions with ringed patterns", "Leaf spots expand and merge", "Severe infection causes defoliation"],
+    "organic": ["Remove infected foliage", "Improve spacing and airflow", "Avoid overhead irrigation"],
+    "chemical": ["Apply a locally registered fungicide if symptoms continue to spread"],
+    "preharvest_interval": "Follow the product label and local registration",
+    "scientific_name": "Corynespora cassiicola",
+    "severity": "moderate",
+    "overview": "Target spot produces expanding lesions with concentric rings and can defoliate plants under humid conditions. Fruit lesions may also occur.",
+    "prevention": ["Rotate crop families", "Improve airflow", "Remove crop residue", "Avoid wetting foliage"],
+    "short_cure": "Prune affected leaves and consider a registered fungicide"
+  },
+  "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+    "name": "Tomato Yellow Leaf Curl Virus",
+    "symptoms": ["Leaves become yellow and curl upward", "Plants appear stunted", "Flower and fruit set declines"],
+    "organic": ["Remove infected plants", "Control whitefly vectors", "Use virus-resistant varieties"],
+    "chemical": ["Use vector-control products only according to local guidance"],
+    "preharvest_interval": "Follow the product label and local registration",
+    "scientific_name": "Tomato yellow leaf curl virus",
+    "severity": "critical",
+    "overview": "Tomato yellow leaf curl virus is transmitted by whiteflies and causes curling, yellowing, and stunting. Management focuses on vector control and resistant varieties.",
+    "prevention": ["Exclude whiteflies", "Remove infected plants", "Use resistant varieties", "Control weeds around crops"],
+    "short_cure": "Remove infected plants and manage whitefly vectors"
+  },
+  "Tomato__Tomato_mosaic_virus": {
+    "name": "Tomato Mosaic Virus",
+    "symptoms": ["Leaves show mottled light and dark areas", "Leaf growth may distort or narrow", "Fruit set and quality can decline"],
+    "organic": ["Remove infected plants", "Disinfect tools and hands", "Avoid tobacco handling near plants"],
+    "chemical": ["No chemical cure; prevent spread by sanitation and resistant varieties"],
+    "preharvest_interval": "Not applicable",
+    "scientific_name": "Tomato mosaic virus",
+    "severity": "high",
+    "overview": "Tomato mosaic virus is a persistent viral disease that can spread mechanically through tools, hands, and contaminated material. It cannot be cured after infection.",
+    "prevention": ["Disinfect tools", "Remove infected plants", "Wash hands before handling", "Use resistant varieties"],
+    "short_cure": "Remove infected plants and sanitize tools; no chemical cure exists"
+  },
+  "Tomato_healthy": {
+    "name": "Healthy",
+    "symptoms": ["Leaf colour and shape appear normal", "No expanding lesions or unusual spots", "Growth appears even"],
+    "organic": ["Continue routine scouting", "Maintain balanced watering", "Remove damaged foliage promptly"],
+    "chemical": ["No chemical treatment is indicated"],
+    "preharvest_interval": "Not applicable",
+    "scientific_name": "",
+    "severity": "healthy",
+    "overview": "This leaf appears healthy in the model assessment. Continue normal crop monitoring and use the model result only as a first check.",
+    "prevention": ["Rotate crops", "Inspect leaves weekly", "Maintain airflow", "Keep irrigation tools clean"],
+    "short_cure": "No cure needed; continue routine plant care"
+  }
+}

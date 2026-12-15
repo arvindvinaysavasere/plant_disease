@@ -1,0 +1,22 @@
+# Python environments
+.venv/
+venv/
+venv_yolo/
+ml/venv/
+ml/venv_yolo/
+__pycache__/
+*.pyc
+
+# Data and training output (too big for GitHub)
+ml/data/
+ml/runs/
+*.zip
+*.keras
+
+# Node (if you build the PWA later)
+node_modules/
+dist/
+
+# Editor and OS
+.vscode/
+.DS_Store

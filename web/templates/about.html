@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}About · AgriCure{% endblock %}
+
+{% block content %}
+<header class="page-heading about-heading">
+  <div class="page-heading-copy">
+    <p class="eyebrow">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      About this tool
+    </p>
+    <h1 class="page-title">Practical crop care, starting with a leaf.</h1>
+    <p class="page-subtitle">AgriCure is a local tomato-leaf screening app that pairs a machine-learning result with reference information for a closer, informed review.</p>
+  </div>
+  <a class="button" href="{{ url_for('guide') }}">Explore the Crop Guide</a>
+</header>
+
+<section class="about-hero card">
+  <div class="about-hero-copy">
+    <span class="pill">Local-first screening</span>
+    <h2>A helpful first check, not a final diagnosis.</h2>
+    <p>Upload a clear tomato-leaf image to receive one of the model's supported results. Use the symptoms and care notes as references, then confirm concerns with a qualified local agriculture officer.</p>
+    <a class="text-link" href="{{ url_for('scan') }}">Start a leaf scan
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+  <div class="about-scope" aria-label="Model scope">
+    <span class="about-scope-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M20 5c-7.5 0-13 2.2-13 8.2 0 3 2 5.3 5 5.3C18 18.5 20 11.5 20 5Z"/><path d="M4 20c2.6-4 5.7-6.8 10-9"/></svg>
+    </span>
+    <strong>Tomato leaf model</strong>
+    <span>MobileNetV2 · 10 supported classes</span>
+    <span>Includes a healthy-leaf class</span>
+  </div>
+</section>
+
+<div class="about-grid">
+  <section class="card about-card" aria-labelledby="about-process-title">
+    <div class="card-heading">
+      <span class="icon-tile" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5"/><path d="M4 4.5v4h4M12 8v4l2.5 1.5"/></svg>
+      </span>
+      <h2 class="section-title" id="about-process-title">How it works</h2>
+    </div>
+    <ol class="about-steps">
+      <li><span>1</span><div><strong>Choose a leaf photo</strong><p>Use a clear, well-lit tomato leaf image with the leaf centered.</p></div></li>
+      <li><span>2</span><div><strong>Run the local model</strong><p>The app sends the image to its local Flask server for classification.</p></div></li>
+      <li><span>3</span><div><strong>Review and record</strong><p>Compare the result with visible symptoms and the Crop Guide. Scan records are saved in this browser.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="card about-card" aria-labelledby="about-privacy-title">
+    <div class="card-heading">
+      <span class="icon-tile" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3.5 20 7v5c0 4.5-3.1 7.2-8 9-4.9-1.8-8-4.5-8-9V7l8-3.5Z"/><path d="m8.5 12 2.3 2.3 4.8-4.8"/></svg>
+      </span>
+      <h2 class="section-title" id="about-privacy-title">Local data and privacy</h2>
+    </div>
+    <ul class="about-facts">
+      <li>Image analysis is sent to the AgriCure server running on this computer; this app does not upload images to a cloud service.</li>
+      <li>Scan history and small preview thumbnails are stored in this browser's local storage.</li>
+      <li>Clearing browser site data removes locally saved scans. Avoid using a shared browser for private field records.</li>
+    </ul>
+    <a class="text-link" href="{{ url_for('history') }}">View saved scans
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+
+  <section class="card about-card about-limits-card" aria-labelledby="about-limits-title">
+    <div class="card-heading">
+      <span class="icon-tile icon-tile-red" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3.5 21 20H3l9-16.5Z"/><path d="M12 9v5M12 17h.01"/></svg>
+      </span>
+      <h2 class="section-title" id="about-limits-title">Know the limits</h2>
+    </div>
+    <ul class="about-facts">
+      <li>The current model recognizes only its supported tomato-leaf categories; it is not a general crop or plant identifier.</li>
+      <li>A model can mistake a healthy leaf for disease or miss a real condition. Confidence is a model score, not a guarantee of accuracy.</li>
+      <li>Photo quality, lighting, background, and symptoms not represented in training data can affect results.</li>
+    </ul>
+  </section>
+
+  <aside class="about-disclaimer" aria-label="Agronomy and chemical-use disclaimer">
+    <strong>Use care guidance responsibly</strong>
+    <p>Do not apply a pesticide based only on an image result. Check the product label, local registration, and pre-harvest interval, and consult a local agriculture officer.</p>
+    <a href="{{ url_for('guide') }}">Read the crop care notes</a>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Crop Guide · AgriCure{% endblock %}
+
+{% block content %}
+<header class="page-heading guide-heading">
+  <div class="page-heading-copy">
+    <p class="eyebrow">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5c-7.5 0-13 2.2-13 8.2 0 3 2 5.3 5 5.3C18 18.5 20 11.5 20 5Z"/><path d="M4 20c2.6-4 5.7-6.8 10-9"/></svg>
+      Field reference library
+    </p>
+    <h1 class="page-title">Tomato Crop Guide</h1>
+    <p class="page-subtitle">Review common tomato leaf conditions, visible symptoms, prevention, and locally verified care guidance.</p>
+  </div>
+  <a class="button" href="{{ url_for('scan') }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3.5"/></svg>
+    Scan a Leaf
+  </a>
+</header>
+
+<section class="card guide-intro" aria-label="Guide scope">
+  <div>
+    <span class="guide-intro-kicker">Current model scope</span>
+    <strong>{{ treatments|length }} tomato leaf reference profiles</strong>
+    <p>This guide covers tomato only, including a healthy-leaf reference. Compare more than one symptom before acting.</p>
+  </div>
+  <a class="text-link" href="{{ url_for('about') }}">About the model
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</section>
+
+<section class="guide-library" aria-label="Tomato condition profiles">
+  <div class="guide-toolbar">
+    <label class="guide-search">
+      <span class="visually-hidden">Search profiles</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="guide-search" type="search" placeholder="Search by condition, symptom, or treatment…" autocomplete="off">
+    </label>
+    <label class="guide-severity-filter" for="guide-severity">
+      <span>Profile</span>
+      <select id="guide-severity">
+        <option value="all">All profiles</option>
+        <option value="critical">Critical</option>
+        <option value="high">High</option>
+        <option value="moderate">Moderate</option>
+        <option value="healthy">Healthy</option>
+      </select>
+    </label>
+    <span class="guide-result-count" id="guide-result-count" role="status" aria-live="polite"></span>
+  </div>
+
+  <p class="guide-no-results" id="guide-no-results" hidden>No profiles match those filters. Try another search.</p>
+  <div class="guide-grid" id="guide-grid">
+    {% set severity_labels = {"critical": "Critical", "high": "High", "moderate": "Moderate", "healthy": "Healthy reference"} %}
+    {% for class_id, treatment in treatments.items() %}
+    <article class="card guide-card" data-severity="{{ treatment.severity }}" aria-labelledby="guide-profile-{{ loop.index }}">
+      <header class="guide-card-heading">
+        <div>
+          <p class="guide-card-kicker">Tomato leaf profile</p>
+          <h2 id="guide-profile-{{ loop.index }}">{{ treatment.name }}</h2>
+          {% if treatment.scientific_name %}
+          <em class="guide-scientific-name">{{ treatment.scientific_name }}</em>
+          {% else %}
+          <span class="guide-scientific-name">No pathogen detected</span>
+          {% endif %}
+        </div>
+        <span class="badge badge-{{ treatment.severity }}">{{ severity_labels.get(treatment.severity, "Review") }}</span>
+      </header>
+
+      <p class="guide-overview">{{ treatment.overview }}</p>
+
+      <div class="guide-card-lists">
+        <section>
+          <h3>Symptoms to look for</h3>
+          <ul>{% for symptom in treatment.symptoms %}<li>{{ symptom }}</li>{% endfor %}</ul>
+        </section>
+        <section>
+          <h3>Prevention</h3>
+          <ul>{% for step in treatment.prevention %}<li>{{ step }}</li>{% endfor %}</ul>
+        </section>
+      </div>
+
+      <details class="guide-care-details">
+        <summary>Care and treatment guidance</summary>
+        <div class="guide-care-grid">
+          <section>
+            <h3>Organic and field care</h3>
+            <ul>{% for step in treatment.organic %}<li>{{ step }}</li>{% endfor %}</ul>
+          </section>
+          <section>
+            <h3>Product guidance</h3>
+            <ul>{% for step in treatment.chemical %}<li>{{ step }}</li>{% endfor %}</ul>
+          </section>
+        </div>
+        {% if treatment.preharvest_interval %}
+        <p class="guide-interval"><strong>Pre-harvest interval:</strong> {{ treatment.preharvest_interval }}</p>
+        {% endif %}
+        {% if treatment.severity != "healthy" %}
+        <p class="guide-safety-note">Confirm product registration, dose, and label instructions with a local agriculture officer before use.</p>
+        {% endif %}
+      </details>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/guide.js') }}"></script>
+{% endblock %}
